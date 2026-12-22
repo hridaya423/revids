@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Content Rewards</title>
+    <style>
+      @font-face { font-family: "Geist VF"; src: url("assets/fonts/Geist.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "Inter Tight VF"; src: url("assets/fonts/InterTight.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "Inter VF"; src: url("assets/fonts/Inter.ttf"); font-weight: 100 900; }
+      html, body { margin: 0; background: #000; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #film { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+      @font-face { font-family: "Inter Text VF"; src: url("assets/fonts/InterText.ttf"); font-weight: 100 900; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.708333" data-width="1920" data-height="1080" data-fps="24">
+      <canvas id="film" class="clip" data-start="0" data-duration="25.708333" data-track-index="0" width="1920" height="1080"></canvas>
+      <audio id="soundtrack" src="assets/soundtrack.m4a" data-start="0" data-duration="25.708333" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script src="assets/gsap.min.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/kit.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/scenes-a.js"></script>
+    <script src="js/scenes-b.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/cloud-data.js"></script>
+    <script src="js/cloud.js"></script>
+    <script src="js/collage.js"></script>
+    <script src="js/backdrop-data.js"></script>
+    <script src="js/scenes-c.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
