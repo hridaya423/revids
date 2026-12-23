@@ -48,12 +48,12 @@ async function measure(a, b) {
   }
 }
 
-const pair = (h, crf, audio) => ff('-i', original, '-i', recreation,
+const pair = (h, crf, rate, audio) => ff('-i', original, '-i', recreation,
   '-filter_complex', [0, 1].map(i => `[${i}:v]settb=1/90000,setpts=N/${fps}/TB,scale=${h * 16 / 9}:${h}[s${i}];`).join('') + `[s0][s1]vstack=shortest=1,format=yuv420p,fps=${fps}[v]`,
-  '-map', '[v]', '-map', '1:a?', '-c:v', 'libx264', '-preset', 'medium', '-crf', crf, '-g', String(Math.round(fps)),
+  '-map', '[v]', '-map', '1:a?', '-c:v', 'libx264', '-preset', 'medium', '-crf', crf, '-maxrate', `${rate}M`, '-bufsize', `${rate * 2}M`, '-g', String(Math.round(fps)),
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', audio, '-movflags', '+faststart', `${out}/pair-${h}.mp4`);
 
-const [diff] = await Promise.all([measure(frames(original), frames(recreation)), pair(1080, '22', '160k'), pair(540, '23', '128k')]);
+const [diff] = await Promise.all([measure(frames(original), frames(recreation)), pair(1080, '22', 8, '160k'), pair(540, '23', 2.5, '128k')]);
 // The page shows whatever the pair holds, so prove each half still carries the matching frame.
 await Promise.all([540, 1080].map(async h => {
   const file = `${out}/pair-${h}.mp4`;

@@ -53,7 +53,7 @@ export function App() {
     </main>
 
     <footer className="page foot type-caption text-text-2">
-      <p>The original video belongs to the person who made it, credited above.</p>
+      <p>The original videos belong to the people who made them, credited on each film.</p>
       <a className="link" href={REPO}>Source on GitHub</a>
     </footer>
   </>;

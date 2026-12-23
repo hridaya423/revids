@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview", "deploy": "npm run build && npx wrangler@4 deploy"
+    "preview": "vite preview", "deploy": "npm run build && node tools/split-media.mjs && npx wrangler@4 deploy"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
