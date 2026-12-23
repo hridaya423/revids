@@ -8,3 +8,7 @@ Watch them beside the originals at [revids.hridya.tech](https://revids.hridya.te
 |---|---|---|
 | [contentrewards](contentrewards) | [vfxgnn on X](https://x.com/vfxgnn/status/2135144510955159714) | [MP4](contentrewards/renders/content-rewards.mp4) |
 | [creativeagain](creativeagain) | [Filippo Carnevale on X](https://x.com/filippocarnvl/status/2125222261334450371) | [MP4](creativeagain/renders/creative-again.mp4) |
+
+## License
+
+The code is [MIT](LICENSE). The licence does not cover the original videos or anything taken from them, such as images, footage, soundtracks and brand names, which belong to their owners. Fonts, GSAP and the Glaze components keep their own licences.
