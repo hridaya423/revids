@@ -52,7 +52,7 @@ export function Player({clone}: {clone: Clone}) {
     const next = () => { handle = v.requestVideoFrameCallback(next); paint(); };
     handle = v.requestVideoFrameCallback(next);
     v.addEventListener('seeked', paint);
-    v.src = media(`${clone.slug}/pair-${stage.current!.clientWidth * devicePixelRatio > 1100 ? 1080 : 540}.mp4`);
+    v.src = media(`${clone.slug}/pair-${stage.current!.clientWidth * devicePixelRatio > 1100 ? 1080 : 540}.mp4?v=${clone.timing.version}`);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.currentTime = 0.5 / fps;
     else wantsPlay.current = true;
 

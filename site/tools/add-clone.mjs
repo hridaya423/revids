@@ -1,7 +1,8 @@
 // node tools/add-clone.mjs <slug> <original.mp4> <recreation.mp4> [poster seconds]
 // Builds public/media/<slug>/ and src/timing/<slug>.json.
 import {execFile, spawn} from 'node:child_process';
-import {mkdir, writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {promisify} from 'node:util';
 
 const run = promisify(execFile);
@@ -72,5 +73,6 @@ await Promise.all([
   ff('-i', `${out}/pair-540.mp4`, '-vf', `select='${picks}',scale=192:216,tile=${SAMPLES}x1`, '-fps_mode', 'vfr', '-frames:v', '1', '-q:v', '5', `${out}/strip.jpg`),
   ff('-ss', posterAt, '-i', `${out}/pair-1080.mp4`, '-frames:v', '1', '-vf', 'scale=1280:-2', '-q:v', '4', `${out}/poster.jpg`),
 ]);
-await writeFile(`${root}src/timing/${slug}.json`, JSON.stringify({fps, frames: total}));
+const version = createHash('sha256').update(await readFile(`${root}public/media/${slug}/pair-1080.mp4`)).digest('hex').slice(0, 8);
+await writeFile(`${root}src/timing/${slug}.json`, JSON.stringify({fps, frames: total, version}));
 console.log(`${slug}: ${total} frames at ${fps} fps, every pair aligned`);
