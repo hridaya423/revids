@@ -2,6 +2,8 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "revids",
   "compatibility_date": "2026-12-01",
-  "assets": {"directory": "./dist"},
+  "main": "./worker.js",
+  "assets": {"directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/media/*"]},
+  "version_metadata": {"binding": "VERSION"},
   "routes": [{"pattern": "revids.hridya.tech", "custom_domain": true}]
 }
