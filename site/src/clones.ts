@@ -16,6 +16,14 @@ export const REPO = 'https://github.com/hridaya423/revids';
 
 const films: Film[] = [
   {
+    slug: 'anthropic', title: 'What we make of this moment', author: 'Anthropic', handle: 'AnthropicAI',
+    original: 'https://x.com/AnthropicAI/status/2123431689934291083',
+    made: [
+      {label: 'Drawn in code', value: 'All lettering, the logo, LED wall, pixel robot, end card, and the camera moves on stills'},
+      {label: 'From the original', value: 'The live-action footage in 975 of 1,800 frames, the still photos, paper and star textures, and the soundtrack'},
+    ],
+  },
+  {
     slug: 'contentrewards', title: 'Content Rewards', author: 'GNN', handle: 'vfxgnn',
     original: 'https://x.com/vfxgnn/status/2135144510955159714',
     made: [

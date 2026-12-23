@@ -23,7 +23,7 @@ const [fps, fpsB] = await Promise.all([probe(original), probe(recreation)]);
 if (Math.abs(fps - fpsB) > 0.01) throw new Error(`Frame rates differ: ${fps} and ${fpsB}`);
 
 async function* frames(file, crop = '') {
-  const p = spawn('ffmpeg', ['-v', 'error', '-i', file, '-vf', `${crop}scale=${W}:${H}:flags=area`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {stdio: ['ignore', 'pipe', 'inherit']});
+  const p = spawn('ffmpeg', ['-v', 'error', '-i', file, '-vf', `${crop}scale=${W}:${H}:flags=area:in_color_matrix=bt709:in_range=tv`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {stdio: ['ignore', 'pipe', 'inherit']});
   let parts = [], held = 0;
   for await (const chunk of p.stdout) {
     parts.push(chunk); held += chunk.length;
@@ -34,18 +34,25 @@ async function* frames(file, crop = '') {
   }
 }
 
-async function measure(a, b) {
-  const diff = [];
-  for (;;) {
-    const [x, y] = await Promise.all([a.next(), b.next()]);
-    if (x.done || y.done) {
-      if (x.done !== y.done) throw new Error(`Lengths differ after ${diff.length} frames`);
-      return diff;
-    }
-    let sum = 0;
-    for (let i = 0; i < SIZE; i++) sum += Math.abs(x.value[i] - y.value[i]);
-    diff.push(Math.round(sum / SIZE * 100) / 100);
+const distance = (x, y) => {
+  let sum = 0;
+  for (let i = 0; i < SIZE; i++) sum += Math.abs(x[i] - y[i]);
+  return sum / SIZE;
+};
+
+/** Each frame of one half must look like its own source frame. Matching a neighbour twice as well means a shift, not compression. */
+async function verify(file, crop, source) {
+  const half = frames(file, crop), src = frames(source);
+  let before, own = (await src.next()).value, after = (await src.next()).value, n = 0;
+  for await (const frame of half) {
+    if (!own) throw new Error(`${file} has more frames than ${source}`);
+    n++;
+    const error = distance(frame, own);
+    if ([before, after].some(near => near && 2 * distance(frame, near) + 1 < error)) throw new Error(`${file} is misaligned at frame ${n}`);
+    [before, own, after] = [own, after, (await src.next()).value];
   }
+  if (own) throw new Error(`${file} ends after ${n} frames, before ${source}`);
+  return n;
 }
 
 const pair = (h, crf, rate, audio) => ff('-i', original, '-i', recreation,
@@ -53,21 +60,17 @@ const pair = (h, crf, rate, audio) => ff('-i', original, '-i', recreation,
   '-map', '[v]', '-map', '1:a?', '-c:v', 'libx264', '-preset', 'medium', '-crf', crf, '-maxrate', `${rate}M`, '-bufsize', `${rate * 2}M`, '-g', String(Math.round(fps)),
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', audio, '-movflags', '+faststart', `${out}/pair-${h}.mp4`);
 
-const [diff] = await Promise.all([measure(frames(original), frames(recreation)), pair(1080, '22', 8, '160k'), pair(540, '23', 2.5, '128k')]);
-// The page shows whatever the pair holds, so prove each half still carries the matching frame.
-await Promise.all([540, 1080].map(async h => {
-  const file = `${out}/pair-${h}.mp4`;
-  const paired = await measure(frames(file, 'crop=iw:ih/2:0:0,'), frames(file, 'crop=iw:ih/2:0:ih/2,'));
-  if (paired.length !== diff.length) throw new Error(`pair-${h} has ${paired.length} frames, expected ${diff.length}`);
-  const off = paired.findIndex((d, i) => Math.abs(d - diff[i]) > 3);
-  if (off >= 0) throw new Error(`pair-${h} is misaligned at frame ${off + 1}: ${paired[off]}, expected ${diff[off]}`);
-}));
-const step = diff.length / SAMPLES;
+await Promise.all([pair(1080, '22', 8, '160k'), pair(540, '23', 3, '128k')]);
+const counts = await Promise.all([540, 1080].flatMap(h => [
+  verify(`${out}/pair-${h}.mp4`, 'crop=iw:ih/2:0:0,', original),
+  verify(`${out}/pair-${h}.mp4`, 'crop=iw:ih/2:0:ih/2,', recreation),
+]));
+const total = counts[0];
+const step = total / SAMPLES;
 const picks = Array.from({length: SAMPLES}, (_, i) => `eq(n\\,${Math.floor((i + 0.5) * step)})`).join('+');
 await Promise.all([
   ff('-i', `${out}/pair-540.mp4`, '-vf', `select='${picks}',scale=192:216,tile=${SAMPLES}x1`, '-fps_mode', 'vfr', '-frames:v', '1', '-q:v', '5', `${out}/strip.jpg`),
   ff('-ss', posterAt, '-i', `${out}/pair-1080.mp4`, '-frames:v', '1', '-vf', 'scale=1280:-2', '-q:v', '4', `${out}/poster.jpg`),
 ]);
-await writeFile(`${root}src/timing/${slug}.json`, JSON.stringify({fps, frames: diff.length}));
-const sorted = [...diff].sort((a, b) => a - b);
-console.log(`${slug}: ${diff.length} frames, ${fps} fps, median ${sorted[diff.length >> 1]}, mean ${(diff.reduce((a, b) => a + b) / diff.length).toFixed(2)}, worst ${sorted.at(-1)}`);
+await writeFile(`${root}src/timing/${slug}.json`, JSON.stringify({fps, frames: total}));
+console.log(`${slug}: ${total} frames at ${fps} fps, every pair aligned`);
