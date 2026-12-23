@@ -2,6 +2,9 @@
 
 Videos rebuilt in code with [HyperFrames](https://hyperframes.heygen.com). Each folder holds one recreation: the original's link, the project and the rendered MP4.
 
+Watch them beside the originals at [revids.hridya.tech](https://revids.hridya.tech). The page's code is in [site](site).
+
 | Folder | Original | Render |
 |---|---|---|
 | [contentrewards](contentrewards) | [vfxgnn on X](https://x.com/vfxgnn/status/2135144510955159714) | [MP4](contentrewards/renders/content-rewards.mp4) |
+| [creativeagain](creativeagain) | [Filippo Carnevale on X](https://x.com/filippocarnvl/status/2125222261334450371) | [MP4](creativeagain/renders/creative-again.mp4) |

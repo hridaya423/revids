@@ -1,0 +1,129 @@
+.glaze {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --gutter: clamp(12px, 2.4vw, 32px);
+  --merge: 560ms;
+  --merge-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+body { margin: 0; min-height: 100dvh; overflow-x: clip; }
+
+.page { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--gutter); }
+.row { display: flex; align-items: center; gap: var(--space-2); }
+.row.wrap { flex-wrap: wrap; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding-block: var(--space-4); }
+.mark { display: inline-flex; align-items: center; gap: var(--space-2); }
+.mark-glyph { display: flex; gap: 2px; }
+.mark-glyph i { width: 9px; height: 12px; border-radius: 3px; background: var(--ink); }
+.mark-glyph i + i { background: none; border: 1.5px solid var(--ink); transition: translate var(--merge) var(--merge-ease); }
+@media (hover: hover) { .mark:hover i + i { translate: -11px 0; } }
+.link { text-decoration: underline; text-decoration-color: var(--ink-32); text-underline-offset: 3px; }
+@media (hover: hover) { .link:hover { color: var(--text-1); text-decoration-color: currentColor; } }
+.skip { position: absolute; inset-inline-start: var(--gutter); top: -60px; z-index: var(--z-overlay); padding: 8px 12px; border-radius: var(--radius-pill); background: var(--paper); }
+.skip:focus { top: 12px; }
+
+.intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-3) var(--space-10); padding-block: clamp(20px, 3.6vw, 52px) var(--space-6); }
+.headline { font: 500 clamp(32px, 4.4vw, 64px)/1.02 var(--font-sans); letter-spacing: -0.045em; text-wrap: balance; }
+.intro p { max-width: 44ch; }
+
+.player { container: player / inline-size; scroll-margin-top: var(--space-3); outline: none; }
+.player-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 5px 5px 8px 13px; }
+.player-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Only --h changes with the mode; every size and place follows from it. */
+.stage {
+  --gap: 3px;
+  --h: calc((100cqw - var(--gap)) * 9 / 32);
+  --a: 0px;
+  --b: calc((100cqw + var(--gap)) / 2);
+  --b-top: 0px;
+  --stage-h: var(--h);
+  position: relative;
+  height: var(--stage-h);
+  transition: height var(--merge) var(--merge-ease);
+}
+.stage[data-mode="wipe"] {
+  --h: min(100cqw * 9 / 16, max(300px, 100svh - 410px));
+  --a: calc((100cqw - var(--h) * 16 / 9) / 2);
+  --b: var(--a);
+  --b-top: 0px;
+  --stage-h: var(--h);
+}
+/* Kept in the layout: browsers stop frame callbacks for a video that is not displayed. */
+.source { position: absolute; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.films-layer { position: absolute; inset: 0; }
+.film-frame, .over {
+  position: absolute;
+  top: 0;
+  left: var(--a);
+  height: var(--h);
+  aspect-ratio: 16 / 9;
+  transition: height var(--merge) var(--merge-ease), left var(--merge) var(--merge-ease), top var(--merge) var(--merge-ease), clip-path var(--merge) var(--merge-ease);
+}
+.film-frame { overflow: hidden; border-radius: var(--radius-panel); background: #000 top / 100% 200% no-repeat; clip-path: inset(0); }
+.film-frame canvas { width: 100%; height: 100%; }
+.film-frame.recreation { background-position: bottom; }
+.film-frame.recreation, .over.recreation { left: var(--b); top: var(--b-top); }
+.stage[data-mode="wipe"] { cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.stage[data-mode="wipe"] .film-frame.recreation { clip-path: inset(0 0 0 var(--wipe)); }
+.stage[data-wiping] .film-frame { transition: none; }
+
+.over { pointer-events: none; display: flex; padding: 10px; }
+.over.recreation { justify-content: flex-end; }
+.tag { height: max-content; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--paper); color: var(--text-1); border: 1px solid var(--line-faint); }
+
+.seam { opacity: 0; padding: 0; transition-property: height, left, opacity; }
+.stage[data-mode="wipe"] .seam { opacity: 1; }
+.seam input { position: absolute; inset: auto 0 0; opacity: 0; width: 100%; height: 1px; }
+.seam-line { position: absolute; inset-block: 0; left: var(--wipe); width: 2px; margin-left: -1px; background: #fff; outline: 0.5px solid rgb(0 0 0 / 0.35); }
+.seam-grip { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: flex; align-items: center; justify-content: center; width: 44px; height: 32px; border-radius: var(--radius-pill); }
+.seam input:focus-visible ~ .seam-line .seam-grip { outline: 2px solid #fff; outline-offset: 2px; }
+.stage-error { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space-6); text-align: center; border-radius: var(--radius-panel); background: var(--paper); }
+
+.timeline-wrap { position: relative; margin-top: 3px; }
+.timeline { --at: 0; --hover: 0; position: relative; overflow: clip; height: 112px; cursor: pointer; touch-action: pan-y; }
+.track { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.playhead, .ghost { position: absolute; inset-block: 0; left: 0; width: 100%; translate: calc(var(--at) * 100%) 0; pointer-events: none; }
+.playhead::before, .ghost::before { content: ""; position: absolute; inset-block: 0; left: -1px; width: 2px; background: var(--ink); outline: 1px solid var(--paper); }
+.ghost { translate: calc(var(--hover) * 100%) 0; opacity: 0; }
+.ghost::before { background: var(--ink-45); }
+.tip { position: absolute; bottom: calc(100% + 6px); left: 0; padding: 4px 8px; border-radius: var(--radius-tag); background: var(--ink); color: var(--text-inverse); white-space: nowrap; opacity: 0; pointer-events: none; z-index: var(--z-raised); transition: opacity var(--dur-state) var(--ease-out); }
+@media (hover: hover) { .timeline:hover .ghost, .timeline:hover ~ .tip { opacity: 1; } }
+
+.controls { flex-wrap: wrap; padding-block: 8px 5px; padding-inline: 5px; }
+.play { min-width: 88px; }
+.readout b { display: inline-block; font-weight: 500; color: var(--text-1); text-align: end; min-width: 3ch; }
+.readout { margin-inline-start: var(--space-2); }
+.hints { display: none; }
+@media (hover: hover) and (min-width: 1000px) { .hints { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; padding-inline-end: 8px; } .hints kbd:not(:first-child) { margin-inline-start: 0; } }
+
+.details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6) clamp(24px, 6vw, 96px); padding-block: clamp(40px, 6vw, 88px); align-items: start; }
+.details-lead { display: grid; gap: var(--space-2); }
+.details-lead .row { margin-top: var(--space-4); }
+.facts > div { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); gap: var(--space-4); padding: 10px 12px; }
+.facts > div + div { border-top: 1px solid var(--line-faint); }
+.command { flex: 1; }
+
+.films { display: grid; gap: var(--space-4); }
+.film-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
+.film { width: 100%; text-align: start; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.half { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-panel); overflow: hidden; }
+.half { background: top / 100% 200% no-repeat; }
+.half.recreation { background-position: bottom; }
+@media (hover: hover) { .film:hover { border-color: var(--line-control); } }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-6); margin-top: clamp(48px, 7vw, 104px); padding-block: var(--space-5); }
+
+@media (max-width: 960px) { .details { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .play { flex: 1 0 calc(100% - 140px); }
+  .stage { --h: calc(100cqw * 9 / 16); --b: 0px; --b-top: calc(var(--h) + var(--gap)); --stage-h: calc(var(--h) * 2 + var(--gap)); }
+  .player-head { flex-wrap: wrap; padding-inline-start: 5px; }
+  .player-name { padding-inline-start: 8px; }
+  .timeline { height: 80px; }
+  .film-grid { grid-template-columns: minmax(0, 1fr); }
+  .facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glaze { --merge: 0ms; }
+}
