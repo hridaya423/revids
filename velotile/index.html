@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Velotile promo, rebuilt in HyperFrames</title>
+<style>
+@font-face{font-family:"SF Display";src:url("assets/fonts/SFDisplay.ttf"),local("SF Pro Display"),local("SF Pro");font-weight:1 1000}
+@font-face{font-family:"Source Code";src:url("assets/fonts/SourceCodePro.ttf");font-weight:200 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(1.5);transform-origin:0 0}
+.scene{position:absolute;inset:0;overflow:hidden;background:#000}
+.light{background:#fff}
+.scene img,.scene canvas,.scene svg{position:absolute;display:block}
+.t{position:absolute;left:0;top:0;width:0;height:0;font-family:"SF Display";font-weight:400;color:#fff}
+.t>span{position:absolute;left:-.2em;top:-1.0779em;padding:0 .2em;line-height:1.4;white-space:pre}
+.t i{font-style:normal}
+.black{color:#000}
+.sweep>span{--a:#000;--b:#0078ff;--c:-400px;--w:72px;--p:16px;background-image:linear-gradient(90deg,var(--a) calc(var(--c) - var(--w)),var(--b) calc(var(--c) - var(--p)),var(--b) calc(var(--c) + var(--p)),var(--a) calc(var(--c) + var(--w)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#waves{left:0;top:0;width:1280px;height:1040px}
+.arrow{left:0;top:0;overflow:visible;stroke:#94cdff}
+#cursor{position:absolute;left:0;top:276px;width:16.5px;height:168px}
+#caret{position:absolute;left:0;top:335px;width:5px;height:49px;background:#6072c5}
+#prompt-box{position:absolute;top:319px;height:82px;border:1px solid #303030}
+#prompt-box u{position:absolute;top:0;width:1px;height:80px;background:#303030}
+.mark{position:absolute;top:324px;height:63px;background:#023351}
+#mark-1{left:402px;width:310px}#mark-2{left:706px;width:120px}#mark-3{left:827px;width:119px}
+.snip{position:absolute;left:0;top:0;width:0;height:0;font-family:"Source Code";font-size:15px;color:#868686}
+.snip b{position:absolute;left:0;top:-1.0555em;line-height:1.4;font-weight:400;white-space:pre}
+#a-print,#b-print{color:#77808d}#a-console,#b-console{color:#77777f}
+.halo{position:absolute;inset:0}
+#mosaic,#reveal-frames,#reveal-frames>div{position:absolute;inset:0}
+#mosaic canvas{left:0;top:0;width:1280px;height:720px}
+#pin-glow{position:absolute;left:-60px;top:-60px;width:120px;height:120px}
+#arrow-glow{position:absolute;left:479px;top:150px;width:320px;height:320px;background:radial-gradient(closest-side,rgba(135,189,253,.62),rgba(135,186,243,.5) 22%,rgba(138,179,227,.28) 42%,rgba(137,169,212,.12) 62%,rgba(137,169,212,.03) 82%,transparent)}
+#reveal-frames img{image-rendering:pixelated}
+#reveal-frames .smooth{image-rendering:auto}
+#reveal-frames .soft{image-rendering:auto;left:0;top:0;width:1280px;height:720px}
+.pin{position:absolute;left:627px;top:355px;width:25px;height:25px;border-radius:50%;background:#007cfe;border:2.4px solid #fff}
+.zoom{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:640px 360px}
+#sky{left:-16px;top:-9px;width:1312px;height:738px}
+#card{left:167.5px;top:76px;width:945px;height:567.5px}
+#card-late{left:167.5px;top:76px;width:290px;height:567.5px}
+.room{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+.room>img{left:-44px;top:-26px;width:1368px;height:772px;max-width:none}
+#route{left:0;top:0;overflow:visible}
+#route path{fill:none;stroke:#ff9b03;stroke-width:3.6;stroke-linejoin:round}
+#route #route-soft{stroke:#f79a0d;stroke-width:6.8;filter:url(#route-blur);opacity:.36}
+#floor-glow{position:absolute;left:266.8px;top:197.5px;width:800px;height:800px}
+#route-dot{position:absolute;left:666.8px;top:597.5px;width:0;height:0}
+#route-dot::before{content:"";position:absolute;left:-40.5px;top:-16.3px;width:81px;height:32px;border-radius:50%;background:#fff}
+#route-dot::after{content:"";position:absolute;left:-33.7px;top:-13.4px;width:67.4px;height:26.2px;border-radius:50%;background:#007bff}
+#wash,#white-out{position:absolute;inset:0}
+#white-out{background:#fff}
+.glass{position:absolute;left:0;top:0;overflow:hidden}
+.glass::after{content:"";position:absolute;inset:0;border:1px solid rgba(188,213,231,.55);border-radius:inherit}
+#glass-outer .room{filter:brightness(1.093) blur(1.6px)}
+#glass-inner .room{filter:brightness(1.7) blur(2.1px)}
+#pill{position:absolute;left:0;top:0;background:linear-gradient(100deg,#86b4ff,#a8ceff 50%,#cbddff)}
+#pill div{position:absolute;background:#fff}
+#edge-blur{position:absolute;left:1130px;top:240px;width:150px;height:240px;backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+#cells i{position:absolute;width:27px;height:27px;border-radius:2.5px;background:#e1e1e1}
+#square{position:absolute;left:614px;top:334px;width:52px;height:52px;border-radius:5px;background:#000}
+#knows>span{--b:#0078ff}
+#strip,#stack{position:absolute;left:0;top:0;width:0;height:0}
+#strip img,.photo{max-width:none}
+#won>span,#believe>span,#sell>span{--a:#fff;--b:#8abcf9;--w:80px;--p:0px}
+.full{left:0;top:0;width:1280px;height:720px}
+#full-recline{height:750px;top:-4px}
+#world{position:absolute;left:0;top:0;width:0;height:0}
+#world .t{font-weight:505}
+#ember{position:absolute;inset:0;background:radial-gradient(ellipse 809px 700px at 619px 902px,rgb(0.0,51.9,98.8) 23.2%,rgb(0.2,47.6,91.7) 29.8%,rgb(0.2,40.3,77.9) 36.4%,rgb(0.0,32.8,63.7) 43.0%,rgb(0.1,25.9,50.7) 49.6%,rgb(0.0,19.4,38.1) 56.3%,rgb(0.0,14.0,28.0) 62.9%,rgb(0.2,9.5,18.9) 69.5%,rgb(0.0,5.8,12.7) 76.1%,rgb(0.0,4.1,8.2) 82.7%,rgb(0.0,1.9,4.6) 89.3%,rgb(0.2,1.0,3.1) 96.0%,transparent)}
+#logo{left:0;top:310px;overflow:visible;fill:#fff}
+#haze{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,rgba(130,185,235,.03) 60%,rgba(75,110,165,.12) 88%)}
+#haze b{position:absolute;left:424px;top:110px;width:652px;height:500px;border-radius:0 18px 18px 0;background:rgba(159,163,245,.14)}
+.snip s{position:absolute;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="velotile" data-start="0" data-duration="20.1" data-width="1920" data-height="1080" data-fps="30">
+<div id="stage">
+<section class="clip scene " id="intro" data-start="0.0000" data-duration="2.4333" data-track-index="1">
+<canvas id="waves" width="320" height="260"></canvas>
+<div class="halo" id="halo1"></div>
+<svg class="arrow" id="arrow-big" width="1" height="1"><g fill="none" stroke-linecap="round" stroke-width="11"><path d="M-131 0H0"/><path d="M-67 -58.5L0 0"/><path class="low" d="M0 0L-67 58.5"/></g></svg>
+<div id="cursor"></div>
+<div id="prompt-box"><u></u></div>
+<svg class="arrow" id="arrow-small" width="1" height="1"><g fill="none" stroke-linecap="round" stroke-width="11"><path d="M-131 0H0"/><path d="M-67 -58.5L0 0"/><path class="low" d="M0 0L-67 58.5"/></g></svg>
+<div class="mark" id="mark-1"></div><div class="mark" id="mark-2"></div><div class="mark" id="mark-3"></div>
+<div class="t " id="prompt" style="font-size:58px;letter-spacing:0em"><span><i>Somewhere</i><i> right</i><i> now</i></span></div>
+<div id="caret"></div>
+<div class="snip" data-layout-allow-overlap id="a-echoA"><b>echo "Hello, World!"</b></div>
+<div class="snip" data-layout-allow-overlap id="a-echoB"><b>echo "Hello, World!"</b></div>
+<div class="snip" data-layout-allow-overlap id="a-doc"><b>document.body.style.background = "black";</b></div>
+<div class="snip" data-layout-allow-overlap id="a-xlist"><b>x = [i**2 for i in range(10)]</b></div>
+<div class="snip" data-layout-allow-overlap id="a-print"><b>print("The future is built one day at a time.")</b></div>
+<div class="snip" data-layout-allow-overlap id="a-console"><b>console.log(Math.floor(Math.random() * 100));</b></div>
+<div id="mosaic"></div>
+<div id="arrow-glow"></div>
+<svg class="arrow" id="arrow-up" width="1" height="1"><g fill="none" stroke-linecap="round" stroke-width="11"><path d="M-131 0H0"/><path d="M-67 -58.5L0 0"/><path class="low" d="M0 0L-67 58.5"/></g></svg>
+<div id="pin-glow"></div>
+</section>
+<section class="clip scene " id="reveal" data-start="2.4333" data-duration="0.3333" data-track-index="1">
+<div id="reveal-frames"></div><div class="pin" id="pin"></div>
+</section>
+<section class="clip scene " id="map" data-start="2.7666" data-duration="0.4667" data-track-index="1">
+<div id="haze" data-layout-ignore><b></b></div><div class="zoom" id="map-zoom"><img id="sky" class="" src="assets/img/sky.webp" alt=""><img id="card" class="" src="assets/img/card.webp" alt=""><img id="card-late" class="" src="assets/img/card-late.webp" alt=""></div>
+</section>
+<section class="clip scene " id="garage-scene" data-start="3.2333" data-duration="2.8000" data-track-index="1">
+<div class="room" id="room"><img id="garage" class="" src="assets/img/garage.webp" alt="">
+<div id="floor-glow"></div>
+<svg id="route" width="1368" height="772"><defs><linearGradient id="route-fade" x1="0" x2="1"><stop offset=".1" stop-color="#fff" stop-opacity=".13"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset=".67" stop-color="#fff" stop-opacity=".42"/><stop offset=".76" stop-color="#fff" stop-opacity=".6"/><stop offset=".84" stop-color="#fff" stop-opacity=".82"/><stop offset=".92" stop-color="#fff"/></linearGradient><mask id="route-mask" maskUnits="userSpaceOnUse" x="-60" y="560" width="760" height="180"><rect x="-60" y="560" width="740" height="180" fill="url(#route-fade)"/></mask><filter id="route-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation=".7"/></filter></defs>
+<path id="route-soft" d="M-44 695L246 623.5L403 615.7L465 651.5L655 604"/><g mask="url(#route-mask)"><path id="route-line" d="M-44 695L246 623.5L403 615.7L465 651.5L655 604"/></g></svg>
+<div id="route-dot"></div></div>
+<div id="wash"></div>
+<div id="white-out"></div>
+<div class="glass" id="glass-outer"><div class="room"><img id="garage-outer" class="" src="assets/img/garage.webp" alt=""></div></div>
+<div class="glass" id="glass-inner"><div class="room"><img id="garage-inner" class="" src="assets/img/garage.webp" alt=""></div></div>
+<div id="pill"><div></div></div>
+<div class="t black" id="someone" style="font-size:37.8px;letter-spacing:-0.0225em"><span><i>Some</i><i>o</i><i>n</i><i>e</i><i> i</i><i>s</i></span></div>
+<div class="t sweep" id="changing" style="font-size:71.7px;letter-spacing:-0.0254em"><span><i>Someone is</i><i> c</i><i>h</i><i>a</i><i>n</i><i>g</i><i>i</i><i>n</i><i>g</i><i> e</i><i>v</i><i>e</i><i>r</i></span></div>
+<div class="t sweep" id="everything" style="font-size:85.44px;letter-spacing:-0.0282em"><span><i>everyt</i><i>h</i><i>i</i><i>n</i><i>g</i></span></div>
+<div id="edge-blur"></div>
+</section>
+<section class="clip scene light" id="grid" data-start="6.0333" data-duration="1.4667" data-track-index="1">
+<div id="cells"><i id="cell-00" style="left:460px;top:190px"></i><i id="cell-01" style="left:500px;top:190px"></i><i id="cell-02" style="left:541px;top:190px"></i><i id="cell-03" style="left:586px;top:190px"></i><i id="cell-04" style="left:626px;top:190px"></i><i id="cell-05" style="left:668px;top:190px"></i><i id="cell-06" style="left:713px;top:190px"></i><i id="cell-07" style="left:753px;top:190px"></i><i id="cell-08" style="left:794px;top:190px"></i><i id="cell-10" style="left:460px;top:229px"></i><i id="cell-11" style="left:500px;top:229px"></i><i id="cell-12" style="left:541px;top:229px"></i><i id="cell-13" style="left:586px;top:229px"></i><i id="cell-14" style="left:626px;top:229px"></i><i id="cell-15" style="left:668px;top:229px"></i><i id="cell-16" style="left:713px;top:229px"></i><i id="cell-17" style="left:753px;top:229px"></i><i id="cell-18" style="left:794px;top:229px"></i><i id="cell-20" style="left:460px;top:268px"></i><i id="cell-21" style="left:500px;top:268px"></i><i id="cell-22" style="left:541px;top:268px"></i><i id="cell-23" style="left:586px;top:268px"></i><i id="cell-24" style="left:626px;top:268px"></i><i id="cell-25" style="left:668px;top:268px"></i><i id="cell-26" style="left:713px;top:268px"></i><i id="cell-27" style="left:753px;top:268px"></i><i id="cell-28" style="left:794px;top:268px"></i><i id="cell-30" style="left:460px;top:308px"></i><i id="cell-31" style="left:500px;top:308px"></i><i id="cell-32" style="left:541px;top:308px"></i><i id="cell-33" style="left:586px;top:308px"></i><i id="cell-34" style="left:626px;top:308px"></i><i id="cell-35" style="left:668px;top:308px"></i><i id="cell-36" style="left:713px;top:308px"></i><i id="cell-37" style="left:753px;top:308px"></i><i id="cell-38" style="left:794px;top:308px"></i><i id="cell-40" style="left:460px;top:347px"></i><i id="cell-41" style="left:500px;top:347px"></i><i id="cell-42" style="left:541px;top:347px"></i><i id="cell-43" style="left:586px;top:347px"></i><i id="cell-45" style="left:668px;top:347px"></i><i id="cell-46" style="left:713px;top:347px"></i><i id="cell-47" style="left:753px;top:347px"></i><i id="cell-48" style="left:794px;top:347px"></i><i id="cell-50" style="left:460px;top:386px"></i><i id="cell-51" style="left:500px;top:386px"></i><i id="cell-52" style="left:541px;top:386px"></i><i id="cell-53" style="left:586px;top:386px"></i><i id="cell-54" style="left:626px;top:386px"></i><i id="cell-55" style="left:668px;top:386px"></i><i id="cell-56" style="left:713px;top:386px"></i><i id="cell-57" style="left:753px;top:386px"></i><i id="cell-58" style="left:794px;top:386px"></i><i id="cell-60" style="left:460px;top:424px"></i><i id="cell-61" style="left:500px;top:424px"></i><i id="cell-62" style="left:541px;top:424px"></i><i id="cell-63" style="left:586px;top:424px"></i><i id="cell-64" style="left:626px;top:424px"></i><i id="cell-65" style="left:668px;top:424px"></i><i id="cell-66" style="left:713px;top:424px"></i><i id="cell-67" style="left:753px;top:424px"></i><i id="cell-68" style="left:794px;top:424px"></i><i id="cell-70" style="left:460px;top:463px"></i><i id="cell-71" style="left:500px;top:463px"></i><i id="cell-72" style="left:541px;top:463px"></i><i id="cell-73" style="left:586px;top:463px"></i><i id="cell-74" style="left:626px;top:463px"></i><i id="cell-75" style="left:668px;top:463px"></i><i id="cell-76" style="left:713px;top:463px"></i><i id="cell-77" style="left:753px;top:463px"></i><i id="cell-78" style="left:794px;top:463px"></i><i id="cell-80" style="left:460px;top:502px"></i><i id="cell-81" style="left:500px;top:502px"></i><i id="cell-82" style="left:541px;top:502px"></i><i id="cell-83" style="left:586px;top:502px"></i><i id="cell-84" style="left:626px;top:502px"></i><i id="cell-85" style="left:668px;top:502px"></i><i id="cell-86" style="left:713px;top:502px"></i><i id="cell-87" style="left:753px;top:502px"></i><i id="cell-88" style="left:794px;top:502px"></i></div><div id="square"></div><div class="t black " id="and" style="font-size:65.05px;letter-spacing:0em"><span><i>AND</i></span></div><div class="t black " id="nobody" style="font-size:65.05px;letter-spacing:0em"><span><i>NOBODY</i></span></div><div class="t black sweep" id="knows" style="font-size:65.05px;letter-spacing:0em"><span><i>KNOWS</i></span></div><div class="t black " id="it" style="font-size:65.05px;letter-spacing:0em"><span><i>IT</i></span></div>
+</section>
+<section class="clip scene light" id="strip-scene" data-start="7.5000" data-duration="1.4000" data-track-index="1">
+<div id="strip"><img id="s-tea" src="assets/img/strip-tea.webp" alt="" style="left:495.43px;top:430.8px;width:289.24px;height:144.75px"><img id="s-gates" src="assets/img/gates.webp" alt="" style="left:493.47px;top:598.79px;width:293.06px;height:194.57px"><img id="s-duo" src="assets/img/duo.webp" alt="" style="left:490.66px;top:813.94px;width:298.64px;height:167.93px"><img id="s-laptopc" src="assets/img/laptopc.webp" alt="" style="left:498.03px;top:1000.01px;width:283.33px;height:188.26px"><img id="s-trio" src="assets/img/trio.webp" alt="" style="left:512.37px;top:1202.62px;width:281.94px;height:168.69px"><img id="s-apple" src="assets/img/strip-apple.webp" alt="" style="left:529.49px;top:1387.49px;width:273.92px;height:206.89px"><img id="s-recline" src="assets/img/strip-recline.webp" alt="" style="left:543.93px;top:1607.48px;width:298.62px;height:168.06px"><img id="s-floor" src="assets/img/strip-floor.webp" alt="" style="left:569.5px;top:1790.4px;width:300.87px;height:201.42px"><img id="s-rocket" src="assets/img/rocket.webp" alt="" style="left:603.33px;top:2006.21px;width:286.51px;height:202.14px"><img id="s-musk90" src="assets/img/musk90.webp" alt="" style="left:621.32px;top:2230.89px;width:303.93px;height:159.5px"><img id="s-tee" src="assets/img/strip-tee.webp" alt="" style="left:656.5px;top:2412.43px;width:286.73px;height:193.82px"><img id="s-last" src="assets/img/strip-last.webp" alt="" style="left:687.83px;top:2625.11px;width:330.65px;height:26.89px"></div><div class="t black" id="the" style="font-size:56px;letter-spacing:-0.0172em"><span><i>The</i><i> ones</i></span></div><div class="t black" id="who" style="font-size:56px;letter-spacing:-0.0172em"><span><i>who</i><i> won</i></span></div>
+</section>
+<section class="clip scene " id="who-won" data-start="8.9000" data-duration="1.2000" data-track-index="1">
+<div class="halo" id="halo2"></div><div class="snip" data-layout-allow-overlap id="b-echoA"><b>echo "Hello, World!"</b></div>
+<div class="snip" data-layout-allow-overlap id="b-echoB"><b>echo "Hello, World!"</b></div>
+<div class="snip" data-layout-allow-overlap id="b-doc"><b>document.body.style.background = "black";</b></div>
+<div class="snip" data-layout-allow-overlap id="b-xlist"><b>x = [i**2 for i in range(10)]</b></div>
+<div class="snip" data-layout-allow-overlap id="b-print"><b>print("The future is built one day at a time.")</b></div>
+<div class="snip" data-layout-allow-overlap id="b-console"><b>console.log(Math.floor(Math.random() * 100));</b></div>
+<div class="t sweep" id="won" style="font-size:56px;letter-spacing:-0.0176em"><span><i>who won</i><i> didn’t</i><i> just</i><i> build</i></span></div>
+</section>
+<section class="clip scene light" id="collage" data-start="10.1000" data-duration="1.0000" data-track-index="1">
+<div id="stack"><img id="c-trio" class="photo" src="assets/img/trio.webp" alt=""><img id="c-rocket" class="photo" src="assets/img/rocket.webp" alt=""><img id="c-gates" class="photo" src="assets/img/gates.webp" alt=""><img id="c-duo" class="photo" src="assets/img/duo.webp" alt=""><img id="c-laptopc" class="photo" src="assets/img/laptopc.webp" alt=""><img id="c-musk90" class="photo" src="assets/img/musk90.webp" alt=""></div>
+</section>
+<section class="clip scene " id="they-made" data-start="11.1000" data-duration="2.2333" data-track-index="1">
+<img id="full-apple" class="full" src="assets/img/full-apple.webp" alt=""><img id="full-laptop" class="full" src="assets/img/full-laptop.webp" alt=""><img id="full-floor" class="full" src="assets/img/full-floor.webp" alt=""><img id="full-recline" class="full" src="assets/img/full-recline.webp" alt=""><div id="world"><div class="t " id="w-they" style="font-size:133.3px;letter-spacing:-0.0498em"><span><i>THEY</i></span></div><div class="t " id="w-made" style="font-size:133.3px;letter-spacing:-0.0498em"><span><i>MADE</i></span></div><div class="t " id="w-the" style="font-size:133.3px;letter-spacing:-0.0498em"><span><i>THE</i></span></div><div class="t " id="w-world" style="font-size:133.3px;letter-spacing:-0.0498em"><span><i>WORLD</i></span></div></div>
+</section>
+<section class="clip scene " id="believe-scene" data-start="13.3333" data-duration="3.8667" data-track-index="1">
+<div id="ember"></div>
+<div class="t sweep" id="believe" style="font-size:49.75px;letter-spacing:-0.0185em"><span><i>Beli</i><i>e</i><i>v</i><i>e</i><i>.</i></span></div>
+<div class="t sweep" id="sell" style="font-size:49.75px;letter-spacing:-0.0229em"><span><i>Sell</i><i> your</i><i> story</i><i> to</i><i> the</i><i> world.</i></span></div>
+</section>
+<section class="clip scene " id="logo-scene" data-start="17.2000" data-duration="2.9000" data-track-index="1">
+<svg id="logo" width="133" height="102" viewBox="0 0 133 102"><path id="logo-path" d="M0.00 5.30A5.3 5.3 0 0 1 5.30 0.00L44.10 0.00A5.3 5.3 0 0 1 49.40 5.30L49.40 45.07A5.3 5.3 0 0 0 59.38 47.56L83.20 2.81A5.3 5.3 0 0 1 87.88 0.00L125.70 0.00A5.3 5.3 0 0 1 131.00 5.30L131.00 45.00A5.3 5.3 0 0 1 125.70 50.30L119.47 50.30A5.3 5.3 0 0 0 114.80 53.10L91.10 97.30A5.3 5.3 0 0 1 86.43 100.10L53.90 100.10A5.3 5.3 0 0 1 48.60 94.80L48.60 55.60A5.3 5.3 0 0 0 43.30 50.30L5.30 50.30A5.3 5.3 0 0 1 0.00 45.00Z"/></svg><div class="t " id="velo" style="font-size:83.13px;letter-spacing:-0.0243em"><span><i>Velotile</i></span></div>
+</section>
+</div>
+<audio id="soundtrack" src="assets/soundtrack.m4a" data-start="0" data-duration="20.1" data-track-index="9" data-volume="1"></audio>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="js/dots-data.js"></script>
+<script src="js/motion-data.js"></script>
+<script src="js/mosaic.js"></script>
+<script src="js/film.js"></script>
+</body>
+</html>
