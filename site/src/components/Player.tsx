@@ -61,7 +61,14 @@ export function Player({clone}: {clone: Clone}) {
       else if (wantsPlay.current) v.play().catch(() => {});
     }, {threshold: 0.2});
     view.observe(stage.current!);
-    return () => { v.cancelVideoFrameCallback(handle); v.removeEventListener('seeked', paint); view.disconnect(); v.pause(); };
+    return () => {
+      v.cancelVideoFrameCallback(handle);
+      v.removeEventListener('seeked', paint);
+      view.disconnect();
+      // A removed video keeps downloading, and a few of those block the next film.
+      v.removeAttribute('src');
+      v.load();
+    };
   }, [clone.slug, fps, last]);
 
   const seek = useCallback((f: number) => {
