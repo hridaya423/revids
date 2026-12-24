@@ -1,0 +1,10 @@
+{
+  "name": "kelvin",
+  "private": true,
+  "scripts": {
+    "preview": "hyperframes preview"
+  },
+  "dependencies": {
+    "hyperframes": "0.8.216"
+  }
+}

@@ -1,0 +1,355 @@
+[
+  {
+    "name": "logo",
+    "a": 0,
+    "b": 103
+  },
+  {
+    "name": "tweezers",
+    "a": 104,
+    "b": 141
+  },
+  {
+    "name": "route",
+    "a": 142,
+    "b": 157
+  },
+  {
+    "name": "face",
+    "a": 158,
+    "b": 207
+  },
+  {
+    "name": "ledwall",
+    "a": 208,
+    "b": 223
+  },
+  {
+    "name": "sprint",
+    "a": 224,
+    "b": 234
+  },
+  {
+    "name": "tunnel",
+    "a": 235,
+    "b": 248
+  },
+  {
+    "name": "tunnel2",
+    "a": 249,
+    "b": 268
+  },
+  {
+    "name": "scope",
+    "a": 269,
+    "b": 288
+  },
+  {
+    "name": "bench",
+    "a": 289,
+    "b": 312
+  },
+  {
+    "name": "xray",
+    "a": 313,
+    "b": 344
+  },
+  {
+    "name": "fingertip",
+    "a": 345,
+    "b": 393
+  },
+  {
+    "name": "leaf",
+    "a": 394,
+    "b": 408
+  },
+  {
+    "name": "lava",
+    "a": 409,
+    "b": 420
+  },
+  {
+    "name": "city",
+    "a": 421,
+    "b": 432
+  },
+  {
+    "name": "board",
+    "a": 433,
+    "b": 479
+  },
+  {
+    "name": "meander",
+    "a": 480,
+    "b": 500
+  },
+  {
+    "name": "caps",
+    "a": 501,
+    "b": 525
+  },
+  {
+    "name": "bin",
+    "a": 526,
+    "b": 555
+  },
+  {
+    "name": "launch",
+    "a": 556,
+    "b": 572
+  },
+  {
+    "name": "pad",
+    "a": 573,
+    "b": 590
+  },
+  {
+    "name": "webb",
+    "a": 591,
+    "b": 611
+  },
+  {
+    "name": "code",
+    "a": 612,
+    "b": 623
+  },
+  {
+    "name": "robot",
+    "a": 624,
+    "b": 661
+  },
+  {
+    "name": "line",
+    "a": 662,
+    "b": 690
+  },
+  {
+    "name": "solder",
+    "a": 691,
+    "b": 723
+  },
+  {
+    "name": "joint",
+    "a": 724,
+    "b": 740
+  },
+  {
+    "name": "radio",
+    "a": 741,
+    "b": 771
+  },
+  {
+    "name": "pour",
+    "a": 772,
+    "b": 792
+  },
+  {
+    "name": "hole",
+    "a": 793,
+    "b": 819
+  },
+  {
+    "name": "desk",
+    "a": 820,
+    "b": 844
+  },
+  {
+    "name": "firstlight",
+    "a": 845,
+    "b": 867
+  },
+  {
+    "name": "buoy",
+    "a": 868,
+    "b": 887
+  },
+  {
+    "name": "volcano",
+    "a": 888,
+    "b": 935
+  },
+  {
+    "name": "dot",
+    "a": 936,
+    "b": 1036
+  },
+  {
+    "name": "m00",
+    "a": 1037,
+    "b": 1049,
+    "label": "plasma-globe"
+  },
+  {
+    "name": "m01",
+    "a": 1050,
+    "b": 1065,
+    "label": "bionic-hand"
+  },
+  {
+    "name": "m02",
+    "a": 1066,
+    "b": 1083,
+    "label": "space-telescope"
+  },
+  {
+    "name": "m03",
+    "a": 1084,
+    "b": 1099,
+    "label": "hard-drive"
+  },
+  {
+    "name": "m04",
+    "a": 1100,
+    "b": 1116,
+    "label": "toroid"
+  },
+  {
+    "name": "m05",
+    "a": 1117,
+    "b": 1133,
+    "label": "ferris-wheel"
+  },
+  {
+    "name": "m06",
+    "a": 1134,
+    "b": 1149,
+    "label": "mri-scanner"
+  },
+  {
+    "name": "m07",
+    "a": 1150,
+    "b": 1165,
+    "label": "lighthouse"
+  },
+  {
+    "name": "m08",
+    "a": 1166,
+    "b": 1183,
+    "label": "hearing-aid"
+  },
+  {
+    "name": "m09",
+    "a": 1184,
+    "b": 1199,
+    "label": "wind-turbine"
+  },
+  {
+    "name": "m10",
+    "a": 1200,
+    "b": 1215,
+    "label": "reef-sensor"
+  },
+  {
+    "name": "m11",
+    "a": 1216,
+    "b": 1233,
+    "label": "camera-lens"
+  },
+  {
+    "name": "m12",
+    "a": 1234,
+    "b": 1249,
+    "label": "beehive-monitor"
+  },
+  {
+    "name": "m13",
+    "a": 1250,
+    "b": 1266,
+    "label": "stage-light"
+  },
+  {
+    "name": "m14",
+    "a": 1267,
+    "b": 1282,
+    "label": "loudspeaker"
+  },
+  {
+    "name": "m15",
+    "a": 1283,
+    "b": 1298,
+    "label": "survey-drone"
+  },
+  {
+    "name": "m16",
+    "a": 1299,
+    "b": 1315,
+    "label": "quartz-watch"
+  },
+  {
+    "name": "m17",
+    "a": 1316,
+    "b": 1331,
+    "label": "solar-farm"
+  },
+  {
+    "name": "m18",
+    "a": 1332,
+    "b": 1350,
+    "label": "radio-dial"
+  },
+  {
+    "name": "m19",
+    "a": 1351,
+    "b": 1366,
+    "label": "fibre-optics"
+  },
+  {
+    "name": "m20",
+    "a": 1367,
+    "b": 1383,
+    "label": "turntable"
+  },
+  {
+    "name": "m21",
+    "a": 1384,
+    "b": 1399,
+    "label": "drum-machine"
+  },
+  {
+    "name": "m22",
+    "a": 1400,
+    "b": 1416,
+    "label": "pulse-oximeter"
+  },
+  {
+    "name": "m23",
+    "a": 1417,
+    "b": 1433,
+    "label": "propeller"
+  },
+  {
+    "name": "m24",
+    "a": 1434,
+    "b": 1450,
+    "label": "ocean-buoy"
+  },
+  {
+    "name": "m25",
+    "a": 1451,
+    "b": 1467,
+    "label": "silicon-wafer"
+  },
+  {
+    "name": "m26",
+    "a": 1468,
+    "b": 1483,
+    "label": "moonshot"
+  },
+  {
+    "name": "m27",
+    "a": 1484,
+    "b": 1510,
+    "label": "your-first-board"
+  },
+  {
+    "name": "closing",
+    "a": 1511,
+    "b": 1676
+  },
+  {
+    "name": "end",
+    "a": 1677,
+    "b": 1799
+  }
+]
