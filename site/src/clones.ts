@@ -21,6 +21,14 @@ export const REPO = 'https://github.com/hridaya423/revids';
 
 const films: Film[] = [
   {
+    slug: 'grokbot', folder: 'grokbot', title: 'Grok Bot 1.0', author: 'Benji Taylor', handle: 'benjitaylor',
+    original: 'https://x.com/benjitaylor/status/2120590804695589251',
+    made: [
+      {label: 'Drawn in code', value: 'Layout, text, charts, bots, cursors and camera moves'},
+      {label: 'From the original', value: 'The people on the call, product photos, headphone shots, avatars, ads and the soundtrack'},
+    ],
+  },
+  {
     slug: 'anthropic', folder: 'anthropicipo', title: 'What we make of this moment', author: 'Anthropic', handle: 'AnthropicAI',
     original: 'https://x.com/AnthropicAI/status/2123431689934291083',
     made: [
@@ -36,14 +44,6 @@ const films: Film[] = [
       {label: 'Made in Blender', value: 'The neural implant, capacitors and circuit board shots'},
       {label: 'Footage', value: 'Stock and NASA clips, credited in the repo'},
       {label: 'From the original', value: 'The cut, the lettering of the opening questions, two paper scans and the soundtrack'},
-    ],
-  },
-  {
-    slug: 'grokbot', folder: 'grokbot', title: 'Grok Bot 1.0', author: 'Benji Taylor', handle: 'benjitaylor',
-    original: 'https://x.com/benjitaylor/status/2120590804695589251',
-    made: [
-      {label: 'Drawn in code', value: 'Layout, text, charts, bots, cursors and camera moves'},
-      {label: 'From the original', value: 'The people on the call, product photos, headphone shots, avatars, ads and the soundtrack'},
     ],
   },
   {
