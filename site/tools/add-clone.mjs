@@ -3,10 +3,11 @@
 import {execFile, spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
 
 const run = promisify(execFile);
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const [slug, original, recreation, posterAt = '5'] = process.argv.slice(2);
 if (!recreation) throw new Error('Usage: add-clone.mjs <slug> <original.mp4> <recreation.mp4> [poster seconds]');
 
@@ -41,7 +42,8 @@ const distance = (x, y) => {
   return sum / SIZE;
 };
 
-/** Each frame of one half must look like its own source frame. Matching a neighbour twice as well means a shift, not compression. */
+/** Each frame of one half must look like its own source frame. Matching a neighbour twice as well means a shift, not compression.
+ * The 2 levels of slack are for blank frames, where the encoder can flatten a small brightness step. */
 async function verify(file, crop, source) {
   const half = frames(file, crop), src = frames(source);
   let before, own = (await src.next()).value, after = (await src.next()).value, n = 0;
@@ -49,15 +51,17 @@ async function verify(file, crop, source) {
     if (!own) throw new Error(`${file} has more frames than ${source}`);
     n++;
     const error = distance(frame, own);
-    if ([before, after].some(near => near && 2 * distance(frame, near) + 1 < error)) throw new Error(`${file} is misaligned at frame ${n}`);
+    if ([before, after].some(near => near && 2 * distance(frame, near) + 2 < error)) throw new Error(`${file} is misaligned at frame ${n}`);
     [before, own, after] = [own, after, (await src.next()).value];
   }
   if (own) throw new Error(`${file} ends after ${n} frames, before ${source}`);
   return n;
 }
 
+// Some originals carry no colour tag, and ffmpeg would then guess and shift their colours.
+const BT709 = 'setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709';
 const pair = (h, crf, rate, audio) => ff('-i', original, '-i', recreation,
-  '-filter_complex', [0, 1].map(i => `[${i}:v]settb=1/90000,setpts=N/${fps}/TB,scale=${h * 16 / 9}:${h}[s${i}];`).join('') + `[s0][s1]vstack=shortest=1,format=yuv420p,fps=${fps}[v]`,
+  '-filter_complex', [0, 1].map(i => `[${i}:v]${BT709},settb=1/90000,setpts=N/${fps}/TB,scale=${h * 16 / 9}:${h}[s${i}];`).join('') + `[s0][s1]vstack=shortest=1,format=yuv420p,fps=${fps}[v]`,
   '-map', '[v]', '-map', '1:a?', '-c:v', 'libx264', '-preset', 'medium', '-crf', crf, '-maxrate', `${rate}M`, '-bufsize', `${rate * 2}M`, '-g', String(Math.round(fps)),
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', audio, '-movflags', '+faststart', `${out}/pair-${h}.mp4`);
 

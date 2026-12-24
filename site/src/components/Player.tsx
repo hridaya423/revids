@@ -3,7 +3,7 @@ import {ChevronLeft, ChevronRight, Icon, Pause, Play, SoundOff, SoundOn} from '@
 import {Button} from '@/components/glaze/ui/button';
 import {Kbd} from '@/components/glaze/ui/kbd';
 import {SegmentedControl, SegmentedControlItem} from '@/components/glaze/ui/segmented-control';
-import {type Clone, media} from '../clones';
+import {type Clone, credit, media} from '../clones';
 import {Timeline, type TimelineHandle} from './Timeline';
 
 const modes = {split: 'Side by side', wipe: 'Wipe'} as const;
@@ -107,7 +107,7 @@ export function Player({clone}: {clone: Clone}) {
   const poster = {backgroundImage: `url(${media(`${clone.slug}/poster.jpg`)})`};
   return <section id="player" className="shell player" aria-label={`${clone.title}, original and recreation`} tabIndex={-1}>
     <div className="player-head">
-      <p className="player-name"><span className="type-label">{clone.title}</span> <span className="type-caption text-text-2">by {clone.author}</span></p>
+      <p className="player-name"><span className="type-label">{clone.title}</span> <span className="type-caption text-text-2">{credit(clone)}</span></p>
       <SegmentedControl aria-label="Compare" value={mode} onValueChange={m => setMode(m as Mode)}>
         {Object.entries(modes).map(([value, label]) => <SegmentedControlItem key={value} value={value}>{label}</SegmentedControlItem>)}
       </SegmentedControl>
@@ -121,7 +121,7 @@ export function Player({clone}: {clone: Clone}) {
         <div className="film-frame recreation" style={poster}><canvas ref={right} role="img" aria-label="Recreated film"/></div>
       </div>
       <div className="over original"><span className="tag type-label-sm">Original</span></div>
-      <div className="over recreation"><span className="tag type-label-sm">Recreation</span></div>
+      <div className="over recreation"><span className="tag type-label-sm">{clone.adaptation ? 'Adaptation' : 'Recreation'}</span></div>
       <div className="over seam" inert={mode !== 'wipe'}>
         <input type="range" min={0} max={100} value={Math.round(wipe)} onChange={e => setWipe(+e.target.value)} aria-label="Wipe position" aria-valuetext={`${Math.round(wipe)}% original`}/>
         <span className="seam-line" aria-hidden><span className="seam-grip glass glass-ink"><Icon icon={ChevronLeft}/><Icon icon={ChevronRight}/></span></span>

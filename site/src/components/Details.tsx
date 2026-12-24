@@ -13,7 +13,7 @@ export function Details({clone}: {clone: Clone}) {
   return <section className="details" aria-labelledby="film-title">
     <div className="details-lead">
       <h2 id="film-title" className="type-heading">{clone.title}</h2>
-      <p className="type-body text-text-2">Original by <a className="link" href={`https://x.com/${clone.handle}`}>{clone.author}</a>, rebuilt with <a className="link" href="https://hyperframes.heygen.com">HyperFrames</a>.</p>
+      <p className="type-body text-text-2">Original by <a className="link" href={`https://x.com/${clone.handle}`}>{clone.author}</a>, {clone.adaptation ? 'adapted' : 'rebuilt'} with <a className="link" href="https://hyperframes.heygen.com">HyperFrames</a>.</p>
       <div className="row wrap">
         <Button nativeButton={false} render={<a href={`${REPO}/tree/main/${clone.folder}`}/>}><Icon icon={Code}/>Read the code</Button>
         <Button variant="secondary" nativeButton={false} render={<a href={clone.original}/>}>Original on X<Icon icon={ArrowUpRight}/></Button>
