@@ -23,21 +23,24 @@ export default {
       return new Response(null, init);
     }
 
-    let at = start;
-    const body = new ReadableStream({
-      type: 'bytes',
-      async pull(controller) {
-        const i = Math.floor(at / chunk), offset = i * chunk;
-        const asset = await part(`.${i}`);
-        if (!asset.ok) throw new Error(`Missing ${url.pathname}.${i}`);
-        const stop = Math.min(end + 1, offset + chunk);
-        controller.enqueue(new Uint8Array(await asset.arrayBuffer()).slice(at - offset, stop - offset));
-        at = stop;
-        if (at > end) controller.close();
-      },
-    });
     const {readable, writable} = new FixedLengthStream(end - start + 1);
-    body.pipeTo(writable).catch(() => {});
+    // Whole parts are piped without passing through JavaScript: copying them exceeds the CPU limit and cuts the video off.
+    const send = async () => {
+      for (let i = Math.floor(start / chunk); i * chunk <= end; i++) {
+        const asset = await part(`.${i}`), offset = i * chunk;
+        if (!asset.ok) throw new Error(`Missing ${url.pathname}.${i}`);
+        if (start <= offset && end + 1 >= Math.min(offset + chunk, size)) {
+          await asset.body.pipeTo(writable, {preventClose: true});
+          continue;
+        }
+        const bytes = new Uint8Array(await asset.arrayBuffer());
+        const writer = writable.getWriter();
+        await writer.write(bytes.subarray(Math.max(0, start - offset), end + 1 - offset));
+        writer.releaseLock();
+      }
+      await writable.close();
+    };
+    send().catch(error => writable.abort(error).catch(() => {}));
     return new Response(readable, init);
   },
 };
