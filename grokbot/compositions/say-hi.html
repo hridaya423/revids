@@ -1,0 +1,16 @@
+<template>
+  <style>
+    #say-hi { position: absolute; inset: 0; background: #fefefe; overflow: hidden; }
+    #say-hi > svg { position: absolute; inset: 0; }
+  </style>
+  <div id="say-hi" data-composition-id="say-hi" data-width="1920" data-height="1080">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080" xml:space="preserve">
+      <g data-cam="sayhi">      <text x="786.7" y="566.6" font-family="Bot Sans" font-size="90.3" letter-spacing="-0.03" fill="#000">Say hi to<tspan data-on="2123-2178" letter-spacing="-.2"> your</tspan><tspan data-on="2127-2178" letter-spacing="-.25"> new</tspan><tspan data-on="2131-2178" letter-spacing="-.2"> teammates</tspan></text></g>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    RT.auto("say-hi", 2084, 2178);
+  })();
+  </script>
+</template>

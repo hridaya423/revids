@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #headphones { position: absolute; inset: 0; background: #fefefe; overflow: hidden; }
+    #headphones > svg { position: absolute; inset: 0; }
+  </style>
+  <div id="headphones" data-composition-id="headphones" data-width="1920" data-height="1080">
+    <video id="headphones-v" class="clip" muted playsinline src="assets/headphones.mp4" data-start="0" data-duration="1.6" data-media-start="0" data-track-index="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></video>
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080" xml:space="preserve"><defs><clipPath id="hp-c"><path id="hp-p"/></clipPath><clipPath id="hp-e"><rect id="hp-r" y="0" width="1920" height="1080"/></clipPath></defs>
+      <g clip-path="url(#hp-c)" data-on="1413-1454"><g data-cam="hpt"><text x="532.2" y="298.85" font-family="Merriweather VF" style="font-variation-settings:'opsz' 18,'wdth' 100" font-weight="300" font-size="67.78" letter-spacing="-0.06" fill="#000">A lighter fit for longer days</text></g></g>
+      <g clip-path="url(#hp-e)" data-on="1447-1460"><path id="hp-d" fill="none" stroke="#dbdbdb" stroke-width="4.6" stroke-linecap="round"/></g>
+      <g data-cam="gal" data-on="1450-1460"><clipPath id="hp1"><path d="M-449.16999999999996 231.5H32.82999999999993a10 10 0 0 1 10 10V842.6a10 10 0 0 1 -10 10H-449.16999999999996Z"/></clipPath><image href="assets/ad1.webp" x="-449.77" y="231" width="493" height="621" clip-path="url(#hp1)"/><text x="-277.47" y="291.7" font-family="Merriweather VF" style="font-variation-settings:'opsz' 100,'wdth' 100" font-weight="320" font-size="35.15" letter-spacing="-0.42" fill="#f7f7f7">Pendel Arc</text><text x="-391.66999999999996" y="820.3" font-family="Merriweather VF" style="font-variation-settings:'opsz' 100,'wdth' 100" font-weight="320" font-size="35" letter-spacing="-0.22" fill="#f7f7f7">A lighter fit for longer days.</text>
+        <text x="113.3" y="249.2" font-family="Inter VF" font-size="19.86" font-weight="380" letter-spacing=".2" fill="#6d6d6d">Ad · 1080×1080</text><clipPath id="hp2"><path d="M112.3 262.2H685.6a10 10 0 0 1 10 10V842.6a10 10 0 0 1 -10 10H112.3Z"/></clipPath><image href="assets/ad2.webp" x="112" y="262" width="584" height="590" clip-path="url(#hp2)"/><text x="153.2" y="578.4" font-family="Merriweather VF" style="font-variation-settings:'opsz' 100,'wdth' 100" font-weight="320" font-size="38.2" letter-spacing="-0.5" fill="#f7f7f7">Pendel</text><text x="599" y="578" font-family="Merriweather VF" style="font-variation-settings:'opsz' 100,'wdth' 100" font-weight="320" font-size="38.2" letter-spacing="-0.1" fill="#f7f7f7">Arc</text>
+        <text x="776.6" y="218.2" font-family="Inter VF" font-size="19.86" font-weight="380" letter-spacing=".2" fill="#6d6d6d">Ad · 1080×1350</text><clipPath id="hp3"><path d="M777.4 231.5H1255.4a10 10 0 0 1 10 10V842.6a10 10 0 0 1 -10 10H777.4a10 10 0 0 1 -10 -10V241.5a10 10 0 0 1 10 -10Z"/></clipPath><image href="assets/ad3.webp" x="767" y="231" width="499" height="621" clip-path="url(#hp3)"/><text x="935.2" y="278.7" font-family="Merriweather VF" style="font-variation-settings:'opsz' 100,'wdth' 100" font-weight="320" font-size="36.5" letter-spacing="-0.42" fill="#f7f7f7">Pendel Arc</text><text x="816.4" y="831" font-family="Merriweather VF" style="font-variation-settings:'opsz' 100,'wdth' 100" font-weight="320" font-size="36.3" letter-spacing="-0.2" fill="#f7f7f7">A lighter fit for longer days.</text></g>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    const $ = (i) => document.getElementById(i), CUT = {"1443":[1384.6,-0.3],"1444":[1380.7,-0.03],"1445":[1369.5,-0.0],"1446":[1313.4,-0.27],"1447":[1260.0,-0.12],"1448":[1201.8,-0.06],"1449":[1123.0,-0.12],"1450":[1049.6,0.03],"1451":[949.5,-0.0],"1452":[849.9,-0.09],"1453":[713.1,-0.12],"1454":[557.5,-0.0],"1455":[525.1,-0.3]}, EDGE = {"1444":1920,"1445":1920,"1446":1902,"1447":1882,"1448":1850,"1449":1811,"1450":1769,"1451":1719,"1452":1656,"1453":1581,"1454":1480,"1455":1352,"1456":1186,"1457":977,"1458":641,"1459":281,"1460":54};
+    RT.auto("headphones", 1413, 1460, (f) => {
+      const c = f > 1443 && CUT[f]; $("hp-p").setAttribute("d", c ? `M0 0H${c[0] + c[1] * 275}L${c[0] - c[1] * 805} 1080H0Z` : "M0 0H1920V1080H0Z");
+      $("hp-r").setAttribute("x", EDGE[f] || 0); if (f > 1446) RT.dots($("hp-d"), "dotg", f);
+    });
+  })();
+  </script>
+</template>

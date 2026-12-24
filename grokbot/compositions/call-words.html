@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #call-words { position: absolute; inset: 0; background: #e9f3fd; overflow: hidden; }
+    #call-words > svg { position: absolute; inset: 0; }
+  </style>
+  <div id="call-words" data-composition-id="call-words" data-width="1920" data-height="1080">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080" xml:space="preserve">
+      <text x="-333.7" y="655.05" font-family="Bot Sans" font-size="419.9" letter-spacing="1.35" fill="#1084fe" data-on="269-272" data-cam="hey">n</text>
+      <text x="2.4" y="655.05" font-family="Bot Sans" font-size="419.9" letter-spacing="1.35" fill="#1084fe" data-on="269-283" data-cam="hey">you join the call</text>
+      <text x="-109.2" y="655.1" font-family="Bot Sans" font-size="419.9" letter-spacing="1.45" fill="#1084fe" data-on="284-288" data-cam="hey2">join the call at</text>
+      <text x="-95.7" y="655.1" font-family="Bot Sans" font-size="419.9" letter-spacing="1.25" fill="#1084fe" data-on="289-300" data-cam="hey3">the call at</text>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    RT.auto("call-words", 269, 300);
+  })();
+  </script>
+</template>

@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #notification { position: absolute; inset: 0; overflow: hidden; }
+    #notification svg { position: absolute; inset: 0; }
+  </style>
+  <div id="notification" data-composition-id="notification" data-width="1920" data-height="1080">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+      <defs>
+        <linearGradient id="nt-sky" x1="0" y1="0" x2="0" y2="1079" gradientUnits="userSpaceOnUse"></linearGradient>
+        <linearGradient id="nt-ball" gradientUnits="userSpaceOnUse"></linearGradient>
+        <linearGradient id="nt-halo" x1=".2" y1="0" x2=".95" y2=".6"><stop offset="0" stop-color="#bdb4fb"/><stop offset=".45" stop-color="#aa9ff6"/><stop offset="1" stop-color="#7d66ee"/></linearGradient>
+        <clipPath id="nt-clip"><circle id="nt-clipc"/></clipPath>
+      </defs>
+      <rect width="1920" height="1080" fill="url(#nt-sky)"/>
+      <g id="nt-card">
+        <rect x="257.2" y="382.8" width="1405.4" height="314" rx="88" fill="#000" fill-opacity=".197"/>
+        <rect x="257.7" y="383.3" width="1404.4" height="313" rx="87.5" fill="none" stroke="#fff" stroke-opacity=".12"/>
+        <text id="nt-name" x="490.96" y="486.79" font-family="SF VF" font-size="59.46" font-weight="490" letter-spacing=".34" fill="#fff">Launch Bot</text>
+        <text x="490.97" y="564.4" font-family="SF VF" font-size="59.4" font-weight="380" letter-spacing=".27" fill="#fff">New headphones launching in 2 weeks.</text>
+        <text x="490.94" y="635.1" font-family="SF VF" font-size="59.88" font-weight="370" letter-spacing=".121" fill="#fff">I created a channel to keep us on track.</text>
+        <text x="1416.75" y="488.38" font-family="SF VF" font-size="52.62" font-weight="420" letter-spacing=".668" fill="#d5d3ec">7:00 AM</text>
+      </g>
+      <circle id="nt-av" fill="url(#nt-halo)"/>
+      <g id="nt-g"><circle id="nt-b" fill="url(#nt-ball)"/></g>
+      <path id="nt-eyes" fill="#fff" transform="scale(.1)"/>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    const { T, at } = RT, $ = (i) => document.getElementById(i), hex = (c) => `rgb(${c})`;
+    const NS = "http://www.w3.org/2000/svg", set = (e, o) => { for (const k in o) e.setAttribute(k, o[k]); };
+    const stops = (g, n) => { for (let i = 0; i < n; i++) g.appendChild(document.createElementNS(NS, "stop")); return [...g.children]; };
+    const rows = T.purplebg.rows, sky = stops($("nt-sky"), rows.length), bs = stops($("nt-ball"), 13);
+    sky.forEach((s, i) => s.setAttribute("offset", rows[i] / 1079)); bs.forEach((s, i) => s.setAttribute("offset", i / 12));
+    RT.scene("notification", 15, 116, (f) => {
+      at(T.purplebg, f).forEach((c, i) => sky[i].setAttribute("stop-color", hex(c)));
+      RT.show($("nt-card"), f >= 58);
+      if (f >= 58) RT.cam($("nt-card"), "notif", f);
+      const [a, cols] = T.ball.g[Math.min(f, 62) - 15];
+      let [x, y, r] = f <= 62 ? T.ball.c[f - 15] : T.avatar.ball[f - 61];
+      const av = f >= 61, [ax, ay, ar] = av ? T.avatar.av[f - 61] : [0, 0, 0];
+      set($("nt-b"), { cx: x, cy: y, r });
+      set($("nt-av"), { cx: ax, cy: ay, r: ar, opacity: RT.val([[60, 0], [61, .1], [62, .25], [63, .42], [64, .55], [66, .85], [68, 1]], f) });
+      set($("nt-clipc"), { cx: ax, cy: ay, r: ar }); if (f >= 63) $("nt-g").setAttribute("clip-path", "url(#nt-clip)"); else $("nt-g").removeAttribute("clip-path");
+      if (f < 60) { bs.forEach((s, i) => s.setAttribute("stop-color", hex(cols[i]))); set($("nt-ball"), { x1: x - r * Math.cos(a), y1: y - r * Math.sin(a), x2: x + r * Math.cos(a), y2: y + r * Math.sin(a) }); }
+      else { const q = at(T.avgrad, f), z = f < 62 ? [y, r] : [ay, ar]; bs.forEach((s, i) => s.setAttribute("stop-color", hex(q[Math.min(8, Math.round((i * 8) / 12))]))); set($("nt-ball"), { x1: x, y1: z[0] - z[1], x2: x, y2: z[0] + z[1] }); }
+      const e = T.ball.eyes[f - 15]; $("nt-eyes").setAttribute("d", e || "");
+    });
+  })();
+  </script>
+</template>

@@ -1,0 +1,16 @@
+<template>
+  <style>
+    #heart { position: absolute; inset: 0; background: #fdeaec; overflow: hidden; }
+    #heart > svg { position: absolute; inset: 0; }
+  </style>
+  <div id="heart" data-composition-id="heart" data-width="1920" data-height="1080">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080" xml:space="preserve">
+      <g data-bot="hb" data-fill="#ff273d" data-eye="#fdeaec"/>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    RT.auto("heart", 2044, 2083);
+  })();
+  </script>
+</template>

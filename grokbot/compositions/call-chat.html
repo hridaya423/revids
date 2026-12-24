@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #call-chat { position: absolute; inset: 0; background: #e9f3fd; overflow: hidden; }
+    #call-chat svg { position: absolute; inset: 0; }
+  </style>
+  <div id="call-chat" data-composition-id="call-chat" data-width="1920" data-height="1080">
+    <svg id="call-chat-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-radius="76">
+      <defs>
+        <filter id="call-chat-blur" x="-20%" y="-40%" width="140%" height="190%"><feGaussianBlur stdDeviation="28"/></filter>
+        <clipPath id="call-chat-clip"><rect class="clip"/></clipPath>
+      </defs>
+      <g><rect class="shade" fill="#000" fill-opacity=".105" filter="url(#call-chat-blur)"/></g>
+      <rect class="edge" fill="none" stroke="#000" stroke-opacity=".075" stroke-width="1.6"/>
+      <rect class="card" fill="#fefefe"/>
+      <path class="body" fill="#1084fe" transform="scale(.1)"/><path class="eyes" fill="#fefefe" transform="scale(.1)"/>
+      <path class="wave" fill="#1078f0" fill-rule="evenodd" transform="scale(.1)"/>
+      <circle class="b0" fill="#f2f2f2"/><path class="i0" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/><circle class="b1" fill="#f2f2f2"/><path class="i1" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/><circle class="b2" fill="#f2f2f2"/><path class="i2" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/>
+      <circle class="red" fill="#e8383e"/><path class="x" fill="#fff" fill-rule="evenodd" transform="scale(.1)"/>
+      <g clip-path="url(#call-chat-clip)" font-family="Bot Sans">
+        <g class="gb"><rect width="337.5" height="130.5" rx="62" fill="#f7f7f7"/><text x="45" y="85.3" font-size="55.2" letter-spacing=".14">Of course.</text></g>
+        <g class="bub"><rect width="836.1" height="129.5" rx="64.75" fill="#1084fe"/><text x="43.5" y="84.9" font-size="55.2" letter-spacing="-.09" fill="#fff">Hey, can you join the call at 10?</text></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    const svg = document.getElementById("call-chat-svg");
+    RT.scene("call-chat", 301, 380, (f) => RT.widget(svg, "w2", f));
+  })();
+  </script>
+</template>

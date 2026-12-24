@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #teammates { position: absolute; inset: 0; background: #fefefe; overflow: hidden; }
+    #teammates > svg { position: absolute; inset: 0; }
+  </style>
+  <div id="teammates" data-composition-id="teammates" data-width="1920" data-height="1080">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080" xml:space="preserve">
+      <g data-bot="r_blue" data-fill="#1084fe" data-eye="#fefefe" data-on="2179-2230"/>
+      <g data-bot="r_orange" data-fill="#ff6700" data-eye="#fefefe" data-on="2182-2230"/>
+      <g data-bot="r_black" data-fill="#000" data-eye="#fefefe" data-on="2185-2230"/>
+      <g data-bot="r_green" data-fill="#01bca6" data-eye="#fefefe" data-on="2188-2230"/>
+      <g data-bot="r_red" data-fill="#ff273d" data-eye="#fefefe" data-on="2191-2230"/>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    RT.auto("teammates", 2179, 2230);
+  })();
+  </script>
+</template>

@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #deck-ask { position: absolute; inset: 0; background: #fef1e8; overflow: hidden; }
+    #deck-ask svg { position: absolute; inset: 0; }
+  </style>
+  <div id="deck-ask" data-composition-id="deck-ask" data-width="1920" data-height="1080">
+    <svg id="deck-ask-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-radius="66">
+      <defs>
+        <filter id="deck-ask-blur" x="-20%" y="-40%" width="140%" height="190%"><feGaussianBlur stdDeviation="28"/></filter>
+        <clipPath id="deck-ask-clip"><rect class="clip"/></clipPath>
+      </defs>
+      <g><rect class="shade" fill="#000" fill-opacity=".105" filter="url(#deck-ask-blur)"/></g>
+      <rect class="edge" fill="none" stroke="#000" stroke-opacity=".075" stroke-width="1.6"/>
+      <rect class="card" fill="#fefefe"/>
+      <path class="body" fill="#ff6700" transform="scale(.1)"/><path class="eyes" fill="#fefefe" transform="scale(.1)"/>
+      <path class="wave" fill="#f5501e" fill-rule="evenodd" transform="scale(.1)"/>
+      <circle class="b0" fill="#f2f2f2"/><path class="i0" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/><circle class="b1" fill="#f2f2f2"/><path class="i1" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/><circle class="b2" fill="#f2f2f2"/><path class="i2" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/>
+      <circle class="red" fill="#e8383e"/><path class="x" fill="#fff" fill-rule="evenodd" transform="scale(.1)"/>
+      <g clip-path="url(#deck-ask-clip)" font-family="Bot Sans">
+        <g class="bub"><rect width="1007.7" height="112.1" rx="56" fill="#ff6700"/><text x="38.7" y="73.1" font-size="47.7" letter-spacing=".06" fill="#fff">Can you share the deck with the ad agency?</text></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    const svg = document.getElementById("deck-ask-svg");
+    RT.scene("deck-ask", 1537, 1626, (f) => RT.widget(svg, "w3", f));
+  })();
+  </script>
+</template>

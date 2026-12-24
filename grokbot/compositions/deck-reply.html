@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #deck-reply { position: absolute; inset: 0; background: #fef1e8; overflow: hidden; }
+    #deck-reply svg { position: absolute; inset: 0; }
+  </style>
+  <div id="deck-reply" data-composition-id="deck-reply" data-width="1920" data-height="1080">
+    <svg id="deck-reply-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-radius="66">
+      <defs>
+        <filter id="deck-reply-blur" x="-20%" y="-40%" width="140%" height="190%"><feGaussianBlur stdDeviation="28"/></filter>
+        <clipPath id="deck-reply-clip"><rect class="clip"/></clipPath>
+      </defs>
+      <g><rect class="shade" fill="#000" fill-opacity=".105" filter="url(#deck-reply-blur)"/></g>
+      <rect class="edge" fill="none" stroke="#000" stroke-opacity=".075" stroke-width="1.6"/>
+      <rect class="card" fill="#fefefe"/>
+      <path class="body" fill="#ff6700" transform="scale(.1)"/><path class="eyes" fill="#fefefe" transform="scale(.1)"/>
+      <path class="wave" fill="#f5501e" fill-rule="evenodd" transform="scale(.1)"/>
+      <circle class="b0" fill="#f2f2f2"/><path class="i0" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/><circle class="b1" fill="#f2f2f2"/><path class="i1" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/><circle class="b2" fill="#f2f2f2"/><path class="i2" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/>
+      <circle class="red" fill="#e8383e"/><path class="x" fill="#fff" fill-rule="evenodd" transform="scale(.1)"/>
+      <g clip-path="url(#deck-reply-clip)" font-family="Bot Sans">
+        <g class="gb"><rect width="1015" height="175" rx="54" fill="#f5f5f5"/><text x="38.8" y="74" font-size="47.65" letter-spacing="-.05">Sure. Heads up, slide 6 has sensitive</text><text x="40" y="135.8" font-size="47.65" letter-spacing="-.01">financials. Want me to send it without that?</text></g>
+        <g class="bub"><rect width="1007.7" height="112.1" rx="56" fill="#ff6700"/><text x="38.7" y="73.1" font-size="47.7" letter-spacing=".06" fill="#fff">Can you share the deck with the ad agency?</text></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    const svg = document.getElementById("deck-reply-svg");
+    RT.scene("deck-reply", 1734, 1832, (f) => RT.widget(svg, "w4", f));
+  })();
+  </script>
+</template>

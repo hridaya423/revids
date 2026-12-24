@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Grok Bot film</title>
+    <style>
+      @font-face { font-family: "Bot Sans"; src: url("assets/fonts/BotSans.otf"); font-weight: 400; }
+      @font-face { font-family: "Inter VF"; src: url("assets/fonts/Inter.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "SF VF"; src: url("assets/fonts/SFNS.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "Roboto VF"; src: url("assets/fonts/Roboto.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "Merriweather VF"; src: url("assets/fonts/Merriweather.ttf"); font-weight: 300 900; }
+      @font-face { font-family: "Lato"; src: url("assets/fonts/Lato-Regular.ttf"); font-weight: 400; }
+      @font-face { font-family: "Lato"; src: url("assets/fonts/Lato-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Lato"; src: url("assets/fonts/Lato-Black.ttf"); font-weight: 900; }
+      html, body { margin: 0; background: #000; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; font-optical-sizing: none; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+    </style>
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/tracks.js"></script>
+    <script src="assets/bots.js"></script>
+    <script src="assets/rt.js"></script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="79.1" data-width="1920" data-height="1080" data-fps="30">
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0.000000" data-duration="0.500000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="notification" data-composition-id="notification" data-composition-src="compositions/notification.html" data-start="0.500000" data-duration="3.400000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="introducing" data-composition-id="introducing" data-composition-src="compositions/introducing.html" data-start="3.900000" data-duration="3.433333" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="call-pill" data-composition-id="call-pill" data-composition-src="compositions/call-pill.html" data-start="7.333333" data-duration="1.633333" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="call-words" data-composition-id="call-words" data-composition-src="compositions/call-words.html" data-start="8.966667" data-duration="1.066667" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="call-chat" data-composition-id="call-chat" data-composition-src="compositions/call-chat.html" data-start="10.033333" data-duration="2.666667" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="admit" data-composition-id="admit" data-composition-src="compositions/admit.html" data-start="12.700000" data-duration="0.966667" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="call" data-composition-id="call" data-composition-src="compositions/call.html" data-start="13.666667" data-duration="5.700000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="learns" data-composition-id="learns" data-composition-src="compositions/learns.html" data-start="19.366667" data-duration="1.633333" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="call-panel" data-composition-id="call-panel" data-composition-src="compositions/call-panel.html" data-start="21.000000" data-duration="0.566667" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="chat" data-composition-id="chat" data-composition-src="compositions/chat.html" data-start="21.566667" data-duration="3.300000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="chart" data-composition-id="chart" data-composition-src="compositions/chart.html" data-start="24.866667" data-duration="2.800000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="chat-react" data-composition-id="chat-react" data-composition-src="compositions/chat-react.html" data-start="27.666667" data-duration="5.500000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="works" data-composition-id="works" data-composition-src="compositions/works.html" data-start="33.166667" data-duration="1.400000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="slack-ask" data-composition-id="slack-ask" data-composition-src="compositions/slack-ask.html" data-start="34.566667" data-duration="4.200000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="avatars" data-composition-id="avatars" data-composition-src="compositions/avatars.html" data-start="38.766667" data-duration="1.566667" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="figma" data-composition-id="figma" data-composition-src="compositions/figma.html" data-start="40.333333" data-duration="2.266667" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="canvas" data-composition-id="canvas" data-composition-src="compositions/canvas.html" data-start="42.600000" data-duration="4.500000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="headphones" data-composition-id="headphones" data-composition-src="compositions/headphones.html" data-start="47.100000" data-duration="1.600000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="gallery" data-composition-id="gallery" data-composition-src="compositions/gallery.html" data-start="48.700000" data-duration="1.833333" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="knows" data-composition-id="knows" data-composition-src="compositions/knows.html" data-start="50.533333" data-duration="0.700000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="deck-ask" data-composition-id="deck-ask" data-composition-src="compositions/deck-ask.html" data-start="51.233333" data-duration="3.000000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="deck" data-composition-id="deck" data-composition-src="compositions/deck.html" data-start="54.233333" data-duration="3.566667" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="deck-reply" data-composition-id="deck-reply" data-composition-src="compositions/deck-reply.html" data-start="57.800000" data-duration="3.300000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="good-catch" data-composition-id="good-catch" data-composition-src="compositions/good-catch.html" data-start="61.100000" data-duration="1.033333" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="slack-launch" data-composition-id="slack-launch" data-composition-src="compositions/slack-launch.html" data-start="62.133333" data-duration="1.333333" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="collage" data-composition-id="collage" data-composition-src="compositions/collage.html" data-start="63.466667" data-duration="2.766667" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="reactions" data-composition-id="reactions" data-composition-src="compositions/reactions.html" data-start="66.233333" data-duration="1.900000" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="heart" data-composition-id="heart" data-composition-src="compositions/heart.html" data-start="68.133333" data-duration="1.333333" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="say-hi" data-composition-id="say-hi" data-composition-src="compositions/say-hi.html" data-start="69.466667" data-duration="3.166667" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="teammates" data-composition-id="teammates" data-composition-src="compositions/teammates.html" data-start="72.633333" data-duration="1.733333" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="logo" data-composition-id="logo" data-composition-src="compositions/logo.html" data-start="74.366667" data-duration="4.733333" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="soundtrack" src="assets/soundtrack.m4a" data-start="0" data-duration="79.1" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

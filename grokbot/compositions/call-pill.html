@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #call-pill { position: absolute; inset: 0; background: #fefefe; overflow: hidden; }
+    #call-pill svg { position: absolute; inset: 0; }
+  </style>
+  <div id="call-pill" data-composition-id="call-pill" data-width="1920" data-height="1080">
+    <svg id="call-pill-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-radius="">
+      <defs>
+        <filter id="call-pill-blur" x="-20%" y="-40%" width="140%" height="190%"><feGaussianBlur stdDeviation="28"/></filter>
+        <clipPath id="call-pill-clip"><rect class="clip"/></clipPath>
+      </defs>
+      <g><rect class="shade" fill="#000" fill-opacity=".105" filter="url(#call-pill-blur)"/></g>
+      <rect class="edge" fill="none" stroke="#000" stroke-opacity=".075" stroke-width="1.6"/>
+      <rect class="card" fill="#fefefe"/>
+      <path class="body" fill="#1084fe" transform="scale(.1)"/><path class="eyes" fill="#fefefe" transform="scale(.1)"/>
+      <path class="wave" fill="#1078f0" fill-rule="evenodd" transform="scale(.1)"/>
+      <circle class="b0" fill="#f2f2f2"/><path class="i0" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/><circle class="b1" fill="#f2f2f2"/><path class="i1" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/><circle class="b2" fill="#f2f2f2"/><path class="i2" fill="#525455" fill-rule="evenodd" transform="scale(.1)"/>
+      <circle class="red" fill="#e8383e"/><path class="x" fill="#fff" fill-rule="evenodd" transform="scale(.1)"/>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    const svg = document.getElementById("call-pill-svg");
+    RT.scene("call-pill", 220, 268, (f) => RT.widget(svg, "w1", f));
+  })();
+  </script>
+</template>

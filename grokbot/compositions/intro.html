@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #intro { position: absolute; inset: 0; background: #fefefe; overflow: hidden; }
+    #intro svg { position: absolute; inset: 0; }
+  </style>
+  <div id="intro" data-composition-id="intro" data-width="1920" data-height="1080">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+      <text x="256" y="586.5" font-family="Bot Sans" font-size="127.55" fill="#0a0a0a" id="intro-title">Introducing</text>
+      <text x="912.93" y="586.5" font-family="Bot Sans" font-size="127.55" fill="#0a0a0a" id="intro-name">Grok Bot</text>
+      <rect x="1463" y="478" width="204" height="127" rx="63.5" fill="#000"/>
+      <text x="1513.16" y="571.6" font-family="Bot Sans" font-size="86" letter-spacing="1.07" fill="#fff" id="intro-version">1.0</text>
+      <g data-bot="a_blue" data-fill="#1084fe"/><g data-bot="a_purple" data-fill="#8d5cff"/><g data-bot="a_green" data-fill="#01bca6"/>
+      <g data-bot="a_red" data-fill="#ff273d"/><g data-bot="a_orange" data-fill="#ff6700"/><g data-bot="a_black" data-fill="#000"/>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    RT.scene("intro", 0, 14, () => document.querySelectorAll("#intro [data-bot]").forEach((g) => RT.bot(g, 0)));
+  })();
+  </script>
+</template>

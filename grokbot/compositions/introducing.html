@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #introducing { position: absolute; inset: 0; background: #fefefe; overflow: hidden; }
+    #introducing svg { position: absolute; inset: 0; }
+  </style>
+  <div id="introducing" data-composition-id="introducing" data-width="1920" data-height="1080">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Bot Sans" font-size="90.1">
+      <defs><clipPath id="ic-clip"><rect id="ic-cr"/></clipPath></defs>
+      <text id="ic-1" x="461.6" y="566.2">Introducing</text>
+      <text id="ic-2" x="925.1" y="566.2">Grok</text>
+      <text id="ic-3" x="1137.7" y="566.2">Bot</text>
+      <g id="ic-pill">
+        <rect id="ic-r"/>
+        <g clip-path="url(#ic-clip)">
+          <text id="ic-beta" font-size="60.65" y="19.8">beta</text>
+          <text id="ic-ver" font-size="60.65" y="19.8" fill="#fff">1.0</text>
+        </g>
+      </g>
+      <g data-bot="b_green" data-fill="#01bca6"/><g data-bot="b_black" data-fill="#000"/><g data-bot="b_blue" data-fill="#1084fe"/><g data-bot="b_red" data-fill="#ff273d"/><g data-bot="b_orange" data-fill="#ff6700"/>
+    </svg>
+  </div>
+  <script>
+  (() => {
+    const { T, at } = RT, $ = (i) => document.getElementById(i), P = T.pillbox;
+    const roll = [104.3, 62.1, 42.7, 31.1, 23.7, 18.4, 14.8, 11.6, 9.1, 7.1, 5.5, 4.2, 3.1, 2.2, 1.5, .95, .6, .3];
+    const bots = [...document.querySelectorAll("#introducing [data-bot]")];
+    RT.scene("introducing", 117, 219, (f) => {
+      RT.show($("ic-1"), f <= 218); RT.show($("ic-2"), f >= 140 && f <= 216); RT.show($("ic-3"), f >= 145 && f <= 210);
+      RT.cam($("ic-1"), "intro", f); RT.cam($("ic-2"), "grok", f); RT.cam($("ic-3"), "botw", f);
+      const on = f >= 148 && f <= 218; RT.show($("ic-pill"), on);
+      if (on) {
+        const [x, y, w, h, a] = at(P, f), dark = f >= 176;
+        $("ic-pill").setAttribute("transform", `translate(${x} ${y}) rotate(${(a * 180) / Math.PI})`);
+        for (const r of [$("ic-r"), $("ic-cr")]) for (const [k, v] of Object.entries({ x: -w, y: -h, width: 2 * w, height: 2 * h, rx: h })) r.setAttribute(k, v);
+        $("ic-r").setAttribute("fill", dark ? "#000" : "#f2f2f2");
+        RT.show($("ic-beta"), !dark); RT.show($("ic-ver"), dark);
+        const b = f <= 170 ? 1343.25 + at(T.beta, f)[1] : 1343.25 + at(T.beta, 170)[1] - [5.95, 14.74, 25.97, 41.64, 59.99][f - 171];
+        $("ic-beta").setAttribute("x", b - x || 0);
+        $("ic-ver").setAttribute("x", -34.4 + (roll[f - 176] || 0));
+      }
+      bots.forEach((g) => RT.bot(g, f, f === 219 && g.dataset.bot === "b_blue" ? "b_blue219" : g.dataset.bot));
+    });
+  })();
+  </script>
+</template>
