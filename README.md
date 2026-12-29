@@ -14,6 +14,7 @@ Watch them beside the originals at [revids.hridya.tech](https://revids.hridya.te
 | [airwallex](airwallex) | [MarkKnd on X](https://x.com/MarkKnd/status/2108887186452238575) | [MP4](airwallex/renders/airwallex-t0-film.mp4) |
 | [elevenlabs](elevenlabs) | [ElevenLabs on X](https://x.com/ElevenLabs/status/2107503346504634463) | [MP4](elevenlabs/renders/elevenagents-architect.mp4) |
 | [velotile](velotile) | [kirtanlb on X](https://x.com/kirtanlb/status/2069452123524514243) | [MP4](velotile/renders/velotile.mp4) |
+| [32bits](32bits) | [32BITS on X](https://x.com/32Bitsxz/status/2136178206147281390) | [MP4](32bits/renders/32bits-reel.mp4) |
 
 ## License
 

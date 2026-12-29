@@ -88,6 +88,16 @@ const films: Film[] = [
       {label: 'From the original', value: 'Photos, the garage and map stills, the colours sampled for the mosaics and the soundtrack'},
     ],
   },
+  {
+    slug: '32bits', folder: '32bits', title: '2026 Creative Reel', author: '32BITS', handle: '32Bitsxz',
+    original: 'https://x.com/32Bitsxz/status/2136178206147281390',
+    made: [
+      {label: 'Drawn in code', value: 'Text, panels, paper cut-outs, maps, bubbles, the planet, the notebook and transitions'},
+      {label: 'Made in Blender', value: 'The room, lily, flower field, sky, plants, statue, app tiles and coin'},
+      {label: 'Public-domain art', value: 'The opening portrait, reaching hands, doves and cracked eye, credited in the repo'},
+      {label: 'From the original', value: 'Characters, client thumbnails, faces, some paintings and the soundtrack'},
+    ],
+  },
 ];
 
 /** Written by tools/add-clone.mjs. */
